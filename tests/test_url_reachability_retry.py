@@ -47,10 +47,19 @@ def test_transient_503_is_retried_and_then_passes(project: Path):
     assert m.call_count == 2
 
 
-def test_persistent_503_is_tolerated_like_offline(project: Path):
+def test_persistent_503_is_tolerated_but_warned(project: Path, capsys):
     with mock.patch("urllib.request.urlopen", side_effect=_http_error(503)) as m:
         assert csr.check_url_reachability(project) == []
     assert m.call_count == csr._URL_CHECK_ATTEMPTS
+    err = capsys.readouterr().err
+    assert "WARN" in err and "HTTP 503" in err and URL in err
+
+
+def test_offline_is_tolerated_silently(project: Path, capsys):
+    with mock.patch("urllib.request.urlopen", side_effect=OSError("offline")) as m:
+        assert csr.check_url_reachability(project) == []
+    assert m.call_count == 1
+    assert capsys.readouterr().err == ""
 
 
 def test_404_is_still_reported_without_retry(project: Path):

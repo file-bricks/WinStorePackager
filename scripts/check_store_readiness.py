@@ -220,9 +220,17 @@ def check_url_reachability(project_root: Path) -> List[str]:
                 break
             if status not in _TRANSIENT_HTTP_STATUSES:
                 break
-        if status is None or status in _TRANSIENT_HTTP_STATUSES:
-            # Network unavailable or the host is temporarily overloaded/rate-limiting:
-            # neither says anything about whether the URL itself is wrong.
+        if status is None:
+            # Network unavailable: says nothing about whether the URL itself is wrong.
+            continue
+        if status in _TRANSIENT_HTTP_STATUSES:
+            # Host overloaded/rate-limiting after all retries: keep the gate green, but
+            # stay visible so a permanently broken URL cannot pass unnoticed.
+            print(
+                f"WARN: store_package.json field '{field}' ({url}) returned HTTP {status} "
+                f"after {_URL_CHECK_ATTEMPTS} attempts -- reachability not confirmed.",
+                file=sys.stderr,
+            )
             continue
         if status >= 400:
             errors.append(f"store_package.json field '{field}' ({url}) returned HTTP {status} -- not reachable.")
