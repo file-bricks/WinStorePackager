@@ -185,20 +185,28 @@ _URL_CHECK_BACKOFF_SECONDS = 1.0
 _TRANSIENT_HTTP_STATUSES = frozenset({429, 500, 502, 503, 504})
 
 
-def check_url_reachability(project_root: Path) -> List[str]:
-    """Checks that privacy_url/support_url from store_package.json actually resolve."""
+def probe_url_reachability(project_root: Path) -> Tuple[List[str], List[str]]:
+    """Probes privacy_url/support_url from store_package.json.
+
+    Returns ``(errors, unverified)``: ``errors`` are URLs that answered with a
+    definite client/server error, ``unverified`` are URLs that still answered
+    with a transient status (5xx/429) after all retries. An unverified URL is
+    not a finding, but it was never confirmed either -- callers that declare
+    Store readiness must not treat it as a pass.
+    """
     import urllib.error
     import urllib.request
 
-    errors = []
+    errors: List[str] = []
+    unverified: List[str] = []
     file_path = project_root / "store_package.json"
     if not file_path.exists():
-        return errors
+        return errors, unverified
 
     try:
         data = json.loads(file_path.read_text(encoding="utf-8"))
     except Exception:
-        return errors
+        return errors, unverified
 
     for field in ("privacy_url", "support_url"):
         url = data.get(field)
@@ -224,45 +232,67 @@ def check_url_reachability(project_root: Path) -> List[str]:
             # Network unavailable: says nothing about whether the URL itself is wrong.
             continue
         if status in _TRANSIENT_HTTP_STATUSES:
-            # Host overloaded/rate-limiting after all retries: keep the gate green, but
-            # stay visible so a permanently broken URL cannot pass unnoticed.
-            print(
-                f"WARN: store_package.json field '{field}' ({url}) returned HTTP {status} "
-                f"after {_URL_CHECK_ATTEMPTS} attempts -- reachability not confirmed.",
-                file=sys.stderr,
+            # Host overloaded/rate-limiting after all retries: not a finding, but the URL
+            # was never confirmed. Carried to the caller so the CLI cannot declare readiness.
+            message = (
+                f"store_package.json field '{field}' ({url}) returned HTTP {status} "
+                f"after {_URL_CHECK_ATTEMPTS} attempts -- reachability not confirmed."
             )
+            print(f"WARN: {message}", file=sys.stderr)
+            unverified.append(message)
             continue
         if status >= 400:
             errors.append(f"store_package.json field '{field}' ({url}) returned HTTP {status} -- not reachable.")
 
-    return errors
+    return errors, unverified
 
 
-def run_store_readiness_check(project_root: Path = PROJECT_ROOT) -> Tuple[bool, List[str]]:
+def check_url_reachability(project_root: Path) -> List[str]:
+    """Findings only: URLs that answered with a definite error (see probe_url_reachability)."""
+    return probe_url_reachability(project_root)[0]
+
+
+def run_store_readiness_report(project_root: Path = PROJECT_ROOT) -> Tuple[List[str], List[str]]:
+    """Runs all checks and returns ``(errors, unverified)``."""
     all_errors = []
     all_errors.extend(check_store_package_json(project_root))
     all_errors.extend(check_documentation_files(project_root))
     all_errors.extend(check_store_icon_assets(project_root))
     all_errors.extend(check_store_listing_keywords(project_root))
     all_errors.extend(check_staging_files(project_root))
-    all_errors.extend(check_url_reachability(project_root))
+    url_errors, unverified = probe_url_reachability(project_root)
+    all_errors.extend(url_errors)
+    return all_errors, unverified
 
+
+def run_store_readiness_check(project_root: Path = PROJECT_ROOT) -> Tuple[bool, List[str]]:
+    """Findings gate: ``success`` means no finding; it does not cover unverified URLs."""
+    all_errors, _unverified = run_store_readiness_report(project_root)
     success = len(all_errors) == 0
     return success, all_errors
 
 
 def main() -> None:
     print(f"Running Store Readiness Preflight for WinStorePackager in: {PROJECT_ROOT}\n")
-    success, errors = run_store_readiness_check(PROJECT_ROOT)
+    errors, unverified = run_store_readiness_report(PROJECT_ROOT)
 
-    if success:
-        print("STORE READINESS: OK — All 0 findings. Ready for packaging and Store submission.")
-        sys.exit(0)
-    else:
+    if errors:
         print(f"STORE READINESS: FAILED ({len(errors)} findings):")
         for err in errors:
             print(f"  - [FAIL] {err}")
+        for item in unverified:
+            print(f"  - [UNVERIFIED] {item}")
         sys.exit(1)
+    if unverified:
+        print(
+            f"STORE READINESS: UNVERIFIED — 0 findings, but {len(unverified)} URL check(s) "
+            "could not be confirmed. Not ready for Store submission; re-run the preflight."
+        )
+        for item in unverified:
+            print(f"  - [UNVERIFIED] {item}")
+        sys.exit(2)
+    print("STORE READINESS: OK — All 0 findings. Ready for packaging and Store submission.")
+    sys.exit(0)
 
 
 if __name__ == "__main__":
