@@ -64,7 +64,7 @@ Validate Microsoft Store listing sections, 7-keyword limits (Policy 10.1.3), sta
 python scripts/check_store_readiness.py
 ```
 
-- **Exit codes:** `0` = all checks passed, `1` = readiness errors detected.
+- **Exit codes:** `0` = all checks passed, `1` = readiness errors detected, `2` = no errors, but a store URL kept answering 5xx/429 after all retries (unverified — not ready for submission, re-run).
 
 ### C. Translation Catalog Gate (`manage_translations.py`)
 
