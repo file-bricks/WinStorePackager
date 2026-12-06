@@ -294,7 +294,7 @@ WinStorePackager は、**file-bricks** および **open-bricks** オープンソ
 | **[CleanMarkdown](https://github.com/doc-bricks/CleanMarkdown)** | `doc-bricks` | Markdown サニタイズ、空白補正、ドキュメント整形 |
 | **[DokuZen](https://github.com/doc-bricks/DokuZen)** | `doc-bricks` | 高速なローカルファースト技術文書・ナレッジ管理ツール |
 | **[UniversalDocsGrabber](https://github.com/doc-bricks/UniversalDocsGrabber)** | `doc-bricks` | ユニバーサルドキュメント取り込み、OCR 変換、検索エンジン |
-| **[ellmos-filecommander-mcp](https://github.com/ellmos-ai/ellmos-filecommander-mcp)** | `ellmos-ai` | 安全なファイル管理、OCR、検索機能を提供するローカル MCP サーバー |
+| **[ellmos-filecommander-mcp](https://github.com/open201miles/filecommander-mcp)** | `ellmos-ai` | 安全なファイル管理、OCR、検索機能を提供するローカル MCP サーバー |
 | **[open-bricks](https://github.com/open-bricks)** | `open-bricks` | モジュール型デスクトップ＆開発ツールの傘組織 |
 
 ---

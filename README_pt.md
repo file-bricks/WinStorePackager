@@ -294,7 +294,7 @@ O WinStorePackager faz parte da família de softwares de código aberto **file-b
 | **[CleanMarkdown](https://github.com/doc-bricks/CleanMarkdown)** | `doc-bricks` | Higienização de Markdown, correção de espaços em branco e formatação |
 | **[DokuZen](https://github.com/doc-bricks/DokuZen)** | `doc-bricks` | Organizador ágil e local-first de documentação técnica e conhecimento |
 | **[UniversalDocsGrabber](https://github.com/doc-bricks/UniversalDocsGrabber)** | `doc-bricks` | Ingestão universal de documentos, conversão OCR e mecanismo de busca |
-| **[ellmos-filecommander-mcp](https://github.com/ellmos-ai/ellmos-filecommander-mcp)** | `ellmos-ai` | Servidor MCP local para gerenciamento seguro de arquivos, OCR e pesquisa |
+| **[ellmos-filecommander-mcp](https://github.com/open201miles/filecommander-mcp)** | `ellmos-ai` | Servidor MCP local para gerenciamento seguro de arquivos, OCR e pesquisa |
 | **[open-bricks](https://github.com/open-bricks)** | `open-bricks` | Organização guarda-chuva para ferramentas modulares de desktop e desenvolvedores |
 
 ---
