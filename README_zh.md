@@ -294,7 +294,7 @@ WinStorePackager 隶属于 **file-bricks** 与 **open-bricks** 开源软件家�
 | **[CleanMarkdown](https://github.com/doc-bricks/CleanMarkdown)** | `doc-bricks` | Markdown 文档净化、空白字符修复与排版美化工具 |
 | **[DokuZen](https://github.com/doc-bricks/DokuZen)** | `doc-bricks` | 轻快、本地优先的技术文档管理与知识索引系统 |
 | **[UniversalDocsGrabber](https://github.com/doc-bricks/UniversalDocsGrabber)** | `doc-bricks` | 通用文档采集提取、OCR 转换识别与检索索引系统 |
-| **[ellmos-filecommander-mcp](https://github.com/ellmos-ai/ellmos-filecommander-mcp)** | `ellmos-ai` | 提供文件安全管理、OCR 与全文搜索能力的本地 MCP 协议服务 |
+| **[ellmos-filecommander-mcp](https://github.com/open201miles/filecommander-mcp)** | `ellmos-ai` | 提供文件安全管理、OCR 与全文搜索能力的本地 MCP 协议服务 |
 | **[open-bricks](https://github.com/open-bricks)** | `open-bricks` | 致力于开发模块化桌面与开发工具的开源伞护组织 |
 
 ---

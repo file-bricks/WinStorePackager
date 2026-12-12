@@ -294,7 +294,7 @@ python unix_preflight.py --project-root . --profile-path ./winstorepackager-proj
 | **[CleanMarkdown](https://github.com/doc-bricks/CleanMarkdown)** | `doc-bricks` | تطهير ملفات Markdown وإصلاح المسافات البيضاء وتنسيق المستندات |
 | **[DokuZen](https://github.com/doc-bricks/DokuZen)** | `doc-bricks` | تنظيم سريع ومحلي للتوثيق الفني والمعرفة التقنية |
 | **[UniversalDocsGrabber](https://github.com/doc-bricks/UniversalDocsGrabber)** | `doc-bricks` | استيعاب شامل للمستندات والتعرف الضوئي على الحروف ومحرك بحث |
-| **[ellmos-filecommander-mcp](https://github.com/ellmos-ai/ellmos-filecommander-mcp)** | `ellmos-ai` | خادم بروتوكول MCP محلي لإدارة الملفات والبحث و OCR بأمان |
+| **[ellmos-filecommander-mcp](https://github.com/open201miles/filecommander-mcp)** | `ellmos-ai` | خادم بروتوكول MCP محلي لإدارة الملفات والبحث و OCR بأمان |
 | **[open-bricks](https://github.com/open-bricks)** | `open-bricks` | منظمة مظلية لأدوات سطح المكتب والمطورين المعيارية |
 
 ---

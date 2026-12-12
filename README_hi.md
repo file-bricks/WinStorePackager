@@ -294,7 +294,7 @@ WinStorePackager **file-bricks** और **open-bricks** ओपन-सोर्�
 | **[CleanMarkdown](https://github.com/doc-bricks/CleanMarkdown)** | `doc-bricks` | मार्कडाउन स्वच्छता, व्हाइटस्पेस सुधार और दस्तावेज़ फ़ॉर्मेटिंग |
 | **[DokuZen](https://github.com/doc-bricks/DokuZen)** | `doc-bricks` | तेज़, लोकल-फ़र्स्ट तकनीकी दस्तावेज़ीकरण और ज्ञान प्रबंधक |
 | **[UniversalDocsGrabber](https://github.com/doc-bricks/UniversalDocsGrabber)** | `doc-bricks` | सार्वभौमिक दस्तावेज़ अंतर्ग्रहण, OCR रूपांतरण और खोज इंजन |
-| **[ellmos-filecommander-mcp](https://github.com/ellmos-ai/ellmos-filecommander-mcp)** | `ellmos-ai` | सुरक्षित फ़ाइल प्रबंधन, OCR और खोज के लिए स्थानीय MCP सर्वर |
+| **[ellmos-filecommander-mcp](https://github.com/open201miles/filecommander-mcp)** | `ellmos-ai` | सुरक्षित फ़ाइल प्रबंधन, OCR और खोज के लिए स्थानीय MCP सर्वर |
 | **[open-bricks](https://github.com/open-bricks)** | `open-bricks` | मॉड्यूलर डेस्कटॉप और डेवलपर टूल्स के लिए अंब्रेला संगठन |
 
 ---
